@@ -12,7 +12,7 @@ const setCookie = (res, name, value, maxAge) =>
   res.append("Set-Cookie", `${name}=${value}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAge}${appUrl().startsWith("https") ? "; Secure" : ""}`);
 
 export const isAllowed = (login) =>
-  (process.env.ALLOWED_USERS || "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean).includes(String(login).toLowerCase());
+  (process.env.ALLOWED_USERS || "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean).some((u) => u === "*" || u === String(login).toLowerCase());
 
 export function createSession(login) {
   const id = random();

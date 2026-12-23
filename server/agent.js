@@ -1,4 +1,4 @@
-import { tools, runTool, actions } from "./tools.js";
+import { tools, runTool, actionsFor } from "./tools.js";
 
 const SYSTEM = `You are an HR workforce assistant. Use tools for every fact about people, roles and policy; never invent data.
 Cite policy ids like [POL-1]. Never disclose or estimate salary. Actions are only proposals until a human approves them.
@@ -25,18 +25,18 @@ export async function groq(messages) {
   return (await res.json()).choices[0].message;
 }
 
-export async function runAgent(history, llm = groq, maxSteps = 6) {
+export async function runAgent(history, llm = groq, maxSteps = 6, user) {
   const messages = [{ role: "system", content: SYSTEM }, ...history];
   const trace = [];
   for (let step = 0; step < maxSteps; step++) {
     const reply = await llm(messages);
-    if (!reply.tool_calls?.length) return { answer: reply.content || "No answer.", trace, actions };
+    if (!reply.tool_calls?.length) return { answer: reply.content || "No answer.", trace, actions: actionsFor(user) };
     messages.push({ role: "assistant", content: reply.content || "", tool_calls: reply.tool_calls });
     for (const call of reply.tool_calls) {
       let args = {}, result;
       try {
         args = JSON.parse(call.function.arguments || "{}");
-        result = runTool(call.function.name, args);
+        result = runTool(call.function.name, args, user);
       } catch {
         result = { error: "Arguments were not valid JSON" };
       }
@@ -44,5 +44,5 @@ export async function runAgent(history, llm = groq, maxSteps = 6) {
       messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(result) });
     }
   }
-  return { answer: "Stopped after too many steps. Try a narrower question.", trace, actions };
+  return { answer: "Stopped after too many steps. Try a narrower question.", trace, actions: actionsFor(user) };
 }
