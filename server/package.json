@@ -1,0 +1,7 @@
+{
+  "name": "workforce-agent-server",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node --env-file=.env index.js", "test": "node --test" },
+  "dependencies": { "express": "^4.21.2" }
+}
