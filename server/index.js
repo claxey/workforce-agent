@@ -1,5 +1,6 @@
 import { authRoutes, requireAuth } from "./auth.js";
 import express from "express";
+import { fileURLToPath } from "node:url";
 import { runAgent } from "./agent.js";
 import { actions, decide } from "./tools.js";
 
@@ -26,5 +27,8 @@ app.post("/api/actions/:id/:decision", (req, res) => {
   a ? res.json(a) : res.status(400).json({ error: "Action not found or already decided" });
 });
 
+app.use(express.static(fileURLToPath(new URL("../client/dist", import.meta.url))));
+
 const port = process.env.PORT || 3001;
-app.listen(port, "127.0.0.1", () => console.log(`API on http://localhost:${port}`));
+const host = process.env.RENDER ? "0.0.0.0" : "127.0.0.1";
+app.listen(port, host, () => console.log(`API on http://localhost:${port}`));
