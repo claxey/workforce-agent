@@ -263,11 +263,11 @@ This is a demo, not an HR system.
 - Retrieval is keyword-based, so it matches words rather than meaning.
 - Setting `ALLOWED_USERS=*` lets any GitHub account sign in. The per-user question limit helps, but it does not cap total spend.
  
-## Ideas for next steps
+## My Ideas for next steps
  
-- Persist employees, actions and sessions in PostgreSQL.
-- Replace keyword retrieval with embeddings and a vector index.
-- Add role-based access (for example, managers see only their team) and an audit log of who approved what.
+- will Persist employees, actions and sessions in PostgreSQL.
+- planning to Replace keyword retrieval with embeddings and a vector index.
+- Adding a role-based access (for example, managers see only their team) and an audit log of who approved what.
 - Stream responses to the UI.
-- Add an evaluation set that checks the agent's answers and refusals against expected results.
+- Add an evaluation set that checks the agent's answers and refusals against expected results Because we can really cant affor an hallucination at this scale ;).
  
