@@ -24,7 +24,7 @@ A tool-using LLM agent where the guardrails live in code, not in the prompt.
 
 ## The short version
 
-I'm a recent CS graduate, and I built this to show I can take an LLM agent from idea to something deployed, tested and safe to put in front of people. It is not a chat wrapper. It has a bounded agent loop, retrieval with citations, human-in-the-loop approvals, GitHub auth, rate limiting and a test suite.
+and I built this to show I can take an LLM agent from idea to something deployed, tested and safe to put in front of people. It is not a chat wrapper. It has a bounded agent loop, retrieval with citations, human-in-the-loop approvals, GitHub auth, rate limiting and a test suite.
 
 Ask about employees, skills, roles or HR policy. The agent looks everything up with tools, cites the policy it used, and when the next step is a change, it **proposes** an action and waits for a person to approve it.
 
